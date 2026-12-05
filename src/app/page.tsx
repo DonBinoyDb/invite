@@ -119,6 +119,11 @@ export default function HomePage() {
                 />
               </div>
 
+              {/* ...and First Holy Qurbana */}
+              <p className="font-serif italic text-2xl sm:text-3xl text-gold-dark font-semibold mt-1.5">
+                {hero.subtitleQurbana}
+              </p>
+
               {/* Candidate Name */}
               <p className="font-display text-lg sm:text-2xl tracking-[0.22em] text-sepia font-semibold mt-3">
                 {hero.candidateName}

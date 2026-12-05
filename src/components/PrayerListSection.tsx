@@ -79,12 +79,12 @@ export function PrayerListSection({
           </div>
         </div>
 
-        {/* All Name Cards using namecard.png (auto-height so text never overflows) */}
+        {/* All Name Cards using namecard.png (generous padding so text stays well inside the gold border) */}
         <div className={`grid ${gridColsClass} gap-3 sm:gap-4`}>
           {items.map((item, index) => (
             <div
               key={index}
-              className="relative w-full min-h-[84px] sm:min-h-[98px] flex items-center justify-center px-7 sm:px-9 py-3.5 sm:py-4"
+              className="relative w-full min-h-[118px] sm:min-h-[132px] flex items-center justify-center px-9 sm:px-11 py-6 sm:py-7"
             >
               <Image
                 src="/prayers-assets/namecard.png"
@@ -93,10 +93,10 @@ export function PrayerListSection({
                 className="object-fill pointer-events-none select-none drop-shadow-xs"
               />
               <div className="relative z-10 text-center">
-                <p className="font-serif text-xs sm:text-sm md:text-[15px] text-sepia font-semibold leading-snug">
+                <p className="font-serif text-[12px] sm:text-[13px] md:text-[14px] text-sepia font-semibold leading-tight">
                   {item.en}
                 </p>
-                <p className="font-[family-name:var(--font-malayalam)] text-[10px] sm:text-[11px] text-sepia-muted mt-0.5 leading-snug">
+                <p className="font-[family-name:var(--font-malayalam)] text-[10px] sm:text-[10.5px] text-sepia-muted mt-0.5 leading-tight">
                   {item.ml}
                 </p>
               </div>
@@ -107,7 +107,7 @@ export function PrayerListSection({
         {/* Bottom Scalloped Gold Namecard Banner */}
         {bannerItem && (
           <div className="mt-6 sm:mt-8 flex justify-center">
-            <div className="relative w-full max-w-2xl min-h-[88px] sm:min-h-[104px] flex items-center justify-center gap-2 sm:gap-4 px-8 sm:px-14 py-4">
+            <div className="relative w-full max-w-2xl min-h-[110px] sm:min-h-[124px] flex items-center justify-center gap-2 sm:gap-4 px-10 sm:px-16 py-6">
               <Image
                 src="/prayers-assets/namecard.png"
                 alt=""

@@ -1,6 +1,7 @@
 export const ORDINATION_DATA = {
   hero: {
     eyebrow: "YOU ARE CORDIALLY INVITED TO THE",
+    subtitleQurbana: "...and First Holy Qurbana",
     candidateName: "DN. VARGHESE MST",
     candidateSubName: "(Nirmal) Kunnath",
     ctaLabel: "SEND A BLESSING",
