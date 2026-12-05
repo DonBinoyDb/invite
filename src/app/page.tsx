@@ -4,6 +4,7 @@ import { ORDINATION_DATA } from "@/data/ordination";
 import { InvitationPreloader } from "@/components/InvitationPreloader";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import { LocationMapPreview } from "@/components/LocationMapPreview";
+import { YouTubeLiveSection } from "@/components/YouTubeLiveSection";
 import { BishopSection } from "@/components/BishopSection";
 import { BlessingForm } from "@/components/BlessingForm";
 import { PrayerListSection } from "@/components/PrayerListSection";
@@ -507,6 +508,14 @@ export default function HomePage() {
 
         {/* BISHOP / THE ORDINATION SECTION */}
         <BishopSection />
+
+        {/* DEDICATED YOUTUBE LIVE STREAM SECTION */}
+        <YouTubeLiveSection
+          youtubeLiveUrl={venue.youtubeLiveUrl}
+          targetISO={venue.countdownTargetISO}
+          displayDate={venue.dateFull}
+          displayTime={venue.time}
+        />
 
         {/* FAMILY GALLERY SECTION (ABOVE BLESSINGS) */}
         <section id="gallery" className="py-8 sm:py-12 px-5 sm:px-10">

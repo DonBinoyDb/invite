@@ -20,6 +20,7 @@ export const ORDINATION_DATA = {
     city: "VAZHATHOPE",
     countdownTargetISO: "2026-12-26T09:30:00+05:30",
     mapUrl: "https://maps.google.com/?q=St.+George+Cathedral+Vazhathope",
+    youtubeLiveUrl: "https://www.youtube.com/live/HD0dGHY7l_o?si=nrTSVQjWa4uYjpSq",
   },
   bishop: {
     honorific: "His Eminence",
