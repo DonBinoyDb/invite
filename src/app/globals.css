@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-cinzel), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-malayalam: var(--font-malayalam), system-ui, sans-serif;
+
+  --color-parchment: #f2e5cf;
+  --color-parchment-light: #faf2e4;
+  --color-parchment-deep: #e3d0b3;
+  --color-gold: #b58e4b;
+  --color-gold-light: #d2b377;
+  --color-gold-dark: #8c6930;
+  --color-sepia: #4a351b;
+  --color-sepia-muted: #6e5536;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f2e5cf;
+  color: #4a351b;
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Aged old-paper parchment surface with subtle fiber grain & warm tea-stained edges */
+.parchment-canvas {
+  background-color: #f2e5cf;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.55  0 0 0 0 0.40  0 0 0 0 0.22  0 0 0 0.065 0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 22% 14%, rgba(255, 250, 238, 0.78) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 30%, rgba(204, 173, 125, 0.30) 0%, transparent 52%),
+    radial-gradient(ellipse at 48% 58%, rgba(255, 249, 236, 0.62) 0%, transparent 58%),
+    radial-gradient(ellipse at 8% 82%, rgba(190, 154, 102, 0.28) 0%, transparent 46%),
+    radial-gradient(ellipse at 92% 88%, rgba(190, 154, 102, 0.25) 0%, transparent 45%),
+    linear-gradient(90deg, rgba(168, 128, 76, 0.14) 0%, transparent 10%, transparent 90%, rgba(168, 128, 76, 0.14) 100%);
+}
+
+/* Soft edge vignette for blended illustrations */
+.blend-mask-radial {
+  -webkit-mask-image: radial-gradient(ellipse at center, black 46%, transparent 84%);
+  mask-image: radial-gradient(ellipse at center, black 46%, transparent 84%);
+}
+
+.blend-mask-cathedral {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 34%, black 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 14%, black 78%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, black 34%, black 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 14%, black 78%, transparent 100%);
+  mask-composite: intersect;
+}
+
+@keyframes thurible-swing {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.animate-thurible-swing {
+  transform-origin: top center;
+  animation: thurible-swing 5.5s ease-in-out infinite;
+}
+
+@keyframes mote-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.75);
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(12px, -75px, 0) scale(1.1);
+  }
+}
+
+.animate-mote {
+  animation-name: mote-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
