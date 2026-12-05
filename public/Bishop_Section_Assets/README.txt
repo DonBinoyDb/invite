@@ -1,0 +1,1 @@
+Transparent PNG assets extracted from regenerated artwork. The arch is reconstructed to avoid overlap. Portrait and name lettering are close together in source; some edge clipping may remain. Name and title are design placeholders from the previous mockup and must be verified before publishing. Background texture and church lighting are not included as standalone elements.
