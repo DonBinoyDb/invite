@@ -10,9 +10,7 @@ interface BlessingEntry {
   message: string;
   createdAt: string;
 }
-
-
-];
+const STARTER_BLESSINGS: BlessingEntry[] = [];
 
 const STORAGE_KEY = "ordination_blessings_v2";
 const SHEET_URL = ORDINATION_DATA.blessings.googleSheetUrl;
