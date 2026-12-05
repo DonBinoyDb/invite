@@ -34,6 +34,9 @@ export const ORDINATION_DATA = {
   blessings: {
     heading: "BLESSINGS",
     subtitle: "Offer a prayer, spiritual bouquet, or word of blessing",
+    // Paste your Google Apps Script Web App URL (/exec) below:
+    googleSheetUrl:
+      "https://script.google.com/macros/s/AKfycby4ivaWKPz0ATT08uv7LG-Q7me6KYP1iqucRznjvXr-7_jpT9fDvBeCJXooFGKLWIzv/exec",
   },
   cordialWelcome: [
     {

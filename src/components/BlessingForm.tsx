@@ -1,51 +1,21 @@
 "use client";
 
 import { useState, useEffect, FormEvent } from "react";
-import {
-  User,
-  Sparkles,
-  Heart,
-  Pencil,
-  Send,
-  ChevronDown,
-  CheckCircle2,
-} from "lucide-react";
+import { User, Heart, Pencil, Send, CheckCircle2 } from "lucide-react";
+import { ORDINATION_DATA } from "@/data/ordination";
 
 interface BlessingEntry {
   id: string;
   name: string;
-  offering: string;
   message: string;
   createdAt: string;
 }
 
-const OFFERING_OPTIONS = [
-  "Holy Mass Offered",
-  "Rosary / Chaplet",
-  "Eucharistic Adoration",
-  "Personal Prayer & Blessing",
+
 ];
 
-const STARTER_BLESSINGS: BlessingEntry[] = [
-  {
-    id: "seed-1",
-    name: "Sr. Teresa & Community",
-    offering: "Holy Mass Offered",
-    message:
-      "May the Good Shepherd always hold you close to His Sacred Heart. Our community is praying for you.",
-    createdAt: "2026-12-01T10:00:00Z",
-  },
-  {
-    id: "seed-2",
-    name: "John & Anitha Varghese",
-    offering: "Rosary / Chaplet",
-    message:
-      "Heartfelt congratulations and prayers as you step onto the altar of the Lord!",
-    createdAt: "2026-12-02T14:30:00Z",
-  },
-];
-
-const STORAGE_KEY = "ordination_blessings_v1";
+const STORAGE_KEY = "ordination_blessings_v2";
+const SHEET_URL = ORDINATION_DATA.blessings.googleSheetUrl;
 
 export function BlessingForm({
   heading,
@@ -55,33 +25,57 @@ export function BlessingForm({
   subtitle: string;
 }) {
   const [name, setName] = useState("");
-  const [offering, setOffering] = useState(OFFERING_OPTIONS[0]);
   const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [blessings, setBlessings] = useState<BlessingEntry[]>(STARTER_BLESSINGS);
+  const [blessings, setBlessings] =
+    useState<BlessingEntry[]>(STARTER_BLESSINGS);
 
   useEffect(() => {
+    let localList: BlessingEntry[] = [];
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw) as BlessingEntry[];
-        if (parsed.length > 0) {
-          setBlessings([...parsed, ...STARTER_BLESSINGS].slice(0, 6));
-        }
+        localList = JSON.parse(raw) as BlessingEntry[];
       }
     } catch {
       // Ignore storage errors
     }
+
+    if (SHEET_URL) {
+      fetch(SHEET_URL)
+        .then((res) => res.json())
+        .then((data) => {
+          if (Array.isArray(data?.blessings) && data.blessings.length > 0) {
+            setBlessings(
+              [...data.blessings, ...localList, ...STARTER_BLESSINGS].slice(
+                0,
+                12
+              )
+            );
+          } else if (localList.length > 0) {
+            setBlessings([...localList, ...STARTER_BLESSINGS].slice(0, 12));
+          }
+        })
+        .catch(() => {
+          if (localList.length > 0) {
+            setBlessings([...localList, ...STARTER_BLESSINGS].slice(0, 12));
+          }
+        });
+    } else if (localList.length > 0) {
+      setBlessings([...localList, ...STARTER_BLESSINGS].slice(0, 12));
+    }
   }, []);
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!name.trim() || !message.trim()) return;
+    if (!name.trim() || !message.trim() || submitting) return;
+
+    setSubmitting(true);
 
     const entry: BlessingEntry = {
       id: `${Date.now()}`,
       name: name.trim(),
-      offering,
       message: message.trim(),
       createdAt: new Date().toISOString(),
     };
@@ -89,14 +83,31 @@ export function BlessingForm({
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       const existing: BlessingEntry[] = raw ? JSON.parse(raw) : [];
-      const updated = [entry, ...existing];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([entry, ...existing]));
     } catch {
       // Ignore storage errors
     }
 
-    setBlessings((prev) => [entry, ...prev].slice(0, 6));
+    if (SHEET_URL) {
+      try {
+        await fetch(SHEET_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            name: entry.name,
+            message: entry.message,
+            createdAt: entry.createdAt,
+          }),
+        });
+      } catch {
+        // Local fallback already saved
+      }
+    }
+
+    setBlessings((prev) => [entry, ...prev].slice(0, 12));
     setSubmitted(true);
+    setSubmitting(false);
     setName("");
     setMessage("");
   }
@@ -124,7 +135,7 @@ export function BlessingForm({
             BLESSING RECEIVED
           </p>
           <p className="font-serif text-base text-sepia-muted">
-            Thank you for your prayers and spiritual bouquet.
+            Thank you for your prayers and blessing.
           </p>
           <button
             type="button"
@@ -136,42 +147,23 @@ export function BlessingForm({
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-3.5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div className="relative">
-              <User className="w-4 h-4 text-gold-dark absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Your Name"
-                aria-label="Your Name"
-                className="w-full rounded-lg bg-parchment-light/85 border border-gold/30 pl-10 pr-3.5 py-2.5 text-sm font-serif text-sepia placeholder:text-sepia-muted/75 focus:outline-none focus:border-gold shadow-inner"
-              />
-            </div>
-
-            <div className="relative">
-              <Sparkles className="w-4 h-4 text-gold-dark absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <select
-                value={offering}
-                onChange={(e) => setOffering(e.target.value)}
-                aria-label="Spiritual Offering"
-                className="w-full appearance-none rounded-lg bg-parchment-light/85 border border-gold/30 pl-10 pr-9 py-2.5 text-sm font-serif text-sepia focus:outline-none focus:border-gold shadow-inner cursor-pointer"
-              >
-                {OFFERING_OPTIONS.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="w-4 h-4 text-sepia-muted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            </div>
+          <div className="relative">
+            <User className="w-4 h-4 text-gold-dark absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Your Name"
+              aria-label="Your Name"
+              className="w-full rounded-lg bg-parchment-light/85 border border-gold/30 pl-10 pr-3.5 py-2.5 text-sm font-serif text-sepia placeholder:text-sepia-muted/75 focus:outline-none focus:border-gold shadow-inner"
+            />
           </div>
 
           <div className="relative">
             <Pencil className="w-3.5 h-3.5 text-gold-dark absolute left-3.5 top-3.5 pointer-events-none" />
             <textarea
-              rows={2}
+              rows={3}
               required
               value={message}
               onChange={(e) => setMessage(e.target.value)}
@@ -184,10 +176,11 @@ export function BlessingForm({
           <div className="pt-1 text-center">
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-gold hover:bg-gold-dark text-white font-serif text-sm tracking-wide px-9 py-2.5 shadow-sm transition-colors cursor-pointer"
+              disabled={submitting}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-gold hover:bg-gold-dark disabled:opacity-60 text-white font-serif text-sm tracking-wide px-9 py-2.5 shadow-sm transition-colors cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>Send Blessing</span>
+              <span>{submitting ? "Sending..." : "Send Blessing"}</span>
             </button>
           </div>
         </form>
@@ -210,11 +203,10 @@ export function BlessingForm({
               <p className="font-serif italic text-sm text-sepia leading-snug">
                 &ldquo;{item.message}&rdquo;
               </p>
-              <div className="mt-1 flex items-center justify-between text-[11px] font-serif">
+              <div className="mt-1 text-[11px] font-serif text-right">
                 <span className="font-semibold text-gold-dark">
                   — {item.name}
                 </span>
-                <span className="text-sepia-muted">{item.offering}</span>
               </div>
             </div>
           ))}
@@ -223,4 +215,3 @@ export function BlessingForm({
     </div>
   );
 }
-
