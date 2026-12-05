@@ -3,6 +3,7 @@ import { Calendar, Clock, ArrowUpRight, ChevronDown, Phone } from "lucide-react"
 import { ORDINATION_DATA } from "@/data/ordination";
 import { InvitationPreloader } from "@/components/InvitationPreloader";
 import { CountdownTimer } from "@/components/CountdownTimer";
+import { LocationMapPreview } from "@/components/LocationMapPreview";
 import { BishopSection } from "@/components/BishopSection";
 import { BlessingForm } from "@/components/BlessingForm";
 import { PrayerListSection } from "@/components/PrayerListSection";
@@ -335,7 +336,11 @@ export default function HomePage() {
                     <p className="font-display text-xs sm:text-sm tracking-[0.2em] text-sepia-muted mt-0.5">
                       {venue.city}
                     </p>
-                    <div className="pt-3.5">
+                    <LocationMapPreview
+                      embedQuery="St. George Cathedral Vazhathope"
+                      title="St. George Cathedral, Vazhathope Location Map"
+                    />
+                    <div className="pt-3">
                       <a
                         href={venue.mapUrl}
                         target="_blank"

@@ -28,9 +28,17 @@ const notoMalayalam = Noto_Sans_Malayalam({
   variable: "--font-malayalam",
 });
 
-const siteUrl =
+const rawHost =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+  process.env.VERCEL_URL ||
+  "";
+
+const siteUrl = rawHost
+  ? rawHost.startsWith("http")
+    ? rawHost
+    : `https://${rawHost}`
+  : undefined;
 
 const shareTitle =
   "Priestly Ordination & First Holy Qurbana — Dn. Varghese MST (Nirmal Kunnath)";
@@ -38,7 +46,7 @@ const shareDescription =
   "You are cordially invited to the Priestly Ordination of Dn. Varghese MST on Saturday, 26 December 2026 at 9:30 AM at St. George Cathedral, Vazhathope. Your prayers are the greatest gift.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: shareTitle,
   description: shareDescription,
   openGraph: {
