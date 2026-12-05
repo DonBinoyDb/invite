@@ -47,9 +47,10 @@ export const metadata: Metadata = {
     description: shareDescription,
     images: [
       {
-        url: "/preview.webp",
+        url: "/preview.jpg",
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: shareTitle,
       },
     ],
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: shareTitle,
     description: shareDescription,
-    images: ["/preview.webp"],
+    images: ["/preview.jpg"],
   },
 };
 
